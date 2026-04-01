@@ -1,0 +1,179 @@
+/* YT Clipper overlay */
+#ytc-overlay {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+#ytc-panel {
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 220px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+#ytc-panel .ytc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+#ytc-panel .ytc-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+#ytc-panel .ytc-close {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 4px;
+}
+#ytc-panel .ytc-close:hover { background: #272727; color: #fff; }
+
+#ytc-panel .ytc-times {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#ytc-panel .ytc-time-box {
+  flex: 1;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+#ytc-panel .ytc-time-label {
+  font-size: 10px;
+  color: #888;
+  display: block;
+  margin-bottom: 2px;
+}
+
+#ytc-panel .ytc-time-value {
+  font-size: 13px;
+  color: #fff;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#ytc-panel .ytc-time-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  padding: 0;
+}
+
+#ytc-panel .ytc-btn-row {
+  display: flex;
+  gap: 6px;
+}
+
+#ytc-panel .ytc-btn {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+#ytc-panel .ytc-btn-record {
+  background: #ff4444;
+  color: #fff;
+}
+#ytc-panel .ytc-btn-record:hover { background: #ff5555; }
+
+#ytc-panel .ytc-btn-record.recording {
+  background: #ff4444;
+  animation: ytc-pulse 1.5s infinite;
+}
+
+#ytc-panel .ytc-btn-stop {
+  background: #333;
+  color: #fff;
+}
+#ytc-panel .ytc-btn-stop:hover { background: #444; }
+
+#ytc-panel .ytc-btn-clip {
+  background: #22c55e;
+  color: #fff;
+}
+#ytc-panel .ytc-btn-clip:hover { background: #2dd868; }
+
+#ytc-panel .ytc-btn-reset {
+  background: #272727;
+  color: #aaa;
+}
+#ytc-panel .ytc-btn-reset:hover { background: #333; color: #fff; }
+
+#ytc-panel .ytc-status {
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+  margin-top: 6px;
+}
+
+#ytc-panel .ytc-recording-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4444;
+  margin-right: 4px;
+  animation: ytc-pulse 1.5s infinite;
+}
+
+@keyframes ytc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Floating trigger button (when panel is closed) */
+#ytc-trigger {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 99999;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 68, 68, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255,68,68,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#ytc-trigger:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 20px rgba(255,68,68,0.5);
+}
+#ytc-trigger svg { width: 20px; height: 20px; }

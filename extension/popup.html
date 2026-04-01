@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #272727;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .header .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4444;
+    }
+    .header .dot.connected { background: #22c55e; }
+    .header .status {
+      font-size: 11px;
+      color: #888;
+      margin-left: auto;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #ff4444; }
+    input::placeholder { color: #555; }
+    .field { margin-bottom: 12px; }
+    .time-row {
+      display: flex;
+      gap: 8px;
+    }
+    .time-row .field { flex: 1; }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 4px;
+    }
+    .btn-primary {
+      background: #ff4444;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #ff5555; }
+    .btn-primary:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+    .progress {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: #1a1a1a;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #aaa;
+    }
+    .progress .bar {
+      height: 3px;
+      background: #272727;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .progress .bar-fill {
+      height: 100%;
+      background: #ff4444;
+      border-radius: 2px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+    .progress.active { display: block; }
+    .error {
+      margin-top: 8px;
+      padding: 8px;
+      background: #331111;
+      border: 1px solid #552222;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #ff6666;
+      display: none;
+    }
+    .error.active { display: block; }
+    .hint {
+      font-size: 11px;
+      color: #666;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+    .divider {
+      border-top: 1px solid #272727;
+      margin: 14px 0;
+    }
+    .shortcut-hint {
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+    }
+    .shortcut-hint kbd {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: inherit;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="dot" id="statusDot"></div>
+    <h1>YT Clipper</h1>
+    <span class="status" id="statusText">Checking...</span>
+  </div>
+
+  <div class="field">
+    <label>YouTube URL</label>
+    <input type="text" id="urlInput" placeholder="https://youtube.com/watch?v=...">
+  </div>
+
+  <div class="time-row">
+    <div class="field">
+      <label>Start</label>
+      <input type="text" id="startInput" placeholder="0:00 or 1:23:45">
+    </div>
+    <div class="field">
+      <label>End</label>
+      <input type="text" id="endInput" placeholder="0:30 or 1:24:00">
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="clipBtn" disabled>Clip & Download</button>
+
+  <div class="progress" id="progress">
+    <span id="progressText">Starting...</span>
+    <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+  </div>
+
+  <div class="error" id="error"></div>
+
+  <div class="divider"></div>
+  <div class="shortcut-hint">
+    On any YT video: press <kbd>Alt</kbd>+<kbd>S</kbd> to start/stop clipping
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
